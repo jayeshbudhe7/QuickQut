@@ -1,0 +1,356 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #1f2937;
+}
+
+.admin-container {
+  min-height: 100vh;
+  padding: 30px;
+}
+
+.admin-login,
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.admin-container h1,
+.admin-login h1,
+.login-container h1 {
+  margin: 0 0 24px;
+  color: #111827;
+}
+
+.admin-container input,
+.admin-login input,
+.login-container input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.admin-container button,
+.admin-login button,
+.login-container button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #dc2626;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.admin-container button:hover,
+.admin-login button:hover,
+.login-container button:hover {
+  background: #b91c1c;
+}
+
+.error {
+  color: #dc2626;
+  margin: 10px 0;
+}
+
+.enquiries-list,
+.enquiry-list {
+  margin-top: 24px;
+}
+
+.enquiry-card,
+.enquiry-item {
+  background: white;
+  padding: 18px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+@media (max-width: 600px) {
+  .admin-container {
+    padding: 16px;
+  }
+
+  .admin-login,
+  .login-container {
+    margin: 40px auto;
+    padding: 22px;
+  }
+}
+
+.admin-login-card h1 {
+  margin: 18px 0 8px;
+  font-size: 42px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.admin-login-card .admin-subtitle {
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: #b8c0cc;
+}
+
+.admin-login-card .admin-brand {
+  margin-bottom: 8px;
+  text-align: center;
+  letter-spacing: 3px;
+}
+
+/* Invoice section */
+.admin-invoice-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  max-width: 850px;
+  padding: 24px;
+  margin-top: 18px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.admin-invoice-form label {
+  align-self: end;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.admin-invoice-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #111827;
+  font: inherit;
+  outline: none;
+}
+
+.admin-invoice-form input:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+  background: #ffffff;
+}
+
+.admin-invoice-form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 8px;
+}
+
+/* Generated invoice preview */
+.admin-invoice-preview {
+  max-width: 850px;
+  margin-top: 22px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-top: 5px solid #dc2626;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.admin-invoice-preview h3 {
+  margin: 0 0 20px;
+  color: #111827;
+  font-size: 24px;
+}
+
+.admin-invoice-preview p {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  margin: 0;
+  border-bottom: 1px solid #eef0f3;
+  color: #4b5563;
+}
+
+.admin-invoice-preview p strong {
+  color: #111827;
+}
+
+.admin-invoice-preview button {
+  margin-top: 22px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .admin-invoice-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .admin-invoice-form button {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .admin-invoice-preview {
+    padding: 20px;
+  }
+
+  .admin-invoice-preview p {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+/* Fix black text on dark admin dashboard and invoice */
+.admin-page,
+.admin-page h1,
+.admin-page h2,
+.admin-page h3,
+.admin-page p,
+.admin-page label,
+.admin-page strong,
+.admin-page span,
+.admin-page .admin-card-footer,
+.admin-page .admin-section-heading {
+  color: #f5f5f5 !important;
+}
+
+.admin-page .admin-invoice-form {
+  background: #151518;
+  border-color: #2b2b30;
+}
+
+.admin-page .admin-invoice-form label {
+  color: #e5e5e8 !important;
+}
+
+.admin-page .admin-invoice-form input {
+  background: #0e0e10;
+  color: #fff !important;
+  border-color: #38383e;
+}
+
+.admin-page .admin-invoice-form input::placeholder {
+  color: #888891;
+}
+
+.admin-page .admin-invoice-preview {
+  background: #151518;
+  border-color: #2b2b30;
+  border-top-color: #e63946;
+}
+
+.admin-page .admin-invoice-preview h3,
+.admin-page .admin-invoice-preview p,
+.admin-page .admin-invoice-preview p strong {
+  color: #f5f5f5 !important;
+  border-color: #303037;
+}
+
+.admin-page .admin-invoice-preview button {
+  color: #fff !important;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .admin-invoice-preview,
+  .admin-invoice-preview * {
+    visibility: visible !important;
+  }
+
+  .admin-invoice-preview {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 28px;
+    background: #fff !important;
+    color: #111 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .admin-invoice-preview h3,
+  .admin-invoice-preview p,
+  .admin-invoice-preview p strong {
+    color: #111 !important;
+  }
+
+  .admin-invoice-preview button {
+    display: none !important;
+  }
+}
+
+/* Invoice print settings */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    margin: 0 !important;
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .admin-invoice-preview,
+  .admin-invoice-preview * {
+    visibility: visible !important;
+  }
+
+  .admin-invoice-preview {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .admin-invoice-preview button {
+    display: none !important;
+  }
+
+  .admin-invoice-preview table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .admin-invoice-preview tr,
+  .admin-invoice-preview th,
+  .admin-invoice-preview td {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
