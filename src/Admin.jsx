@@ -1,5 +1,8 @@
+
 import { useState } from "react";
 import "./Admin.css";
+
+const API_URL = "https://quickqut.onrender.com";
 
 function Admin() {
   const [username, setUsername] = useState("");
@@ -36,21 +39,37 @@ function Admin() {
     });
   };
 
+  const loadEnquiries = async () => {
+    try {
+      const response = await fetch(`${API_URL}/api/enquiries`, {
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not load enquiries.");
+      }
+
+      const data = await response.json();
+      setEnquiries(data);
+      setError("");
+    } catch (err) {
+      setError(err.message || "Could not load enquiries.");
+    }
+  };
+
   const handleLogin = async (event) => {
     event.preventDefault();
     setError("");
 
-    const cleanUsername = username.trim();
-
     try {
-      const response = await fetch("http://localhost:5000/api/admin/login", {
+      const response = await fetch(`${API_URL}/api/admin/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         credentials: "include",
         body: JSON.stringify({
-          username: cleanUsername,
+          username: username.trim(),
           password,
         }),
       });
@@ -69,27 +88,9 @@ function Admin() {
     }
   };
 
-  const loadEnquiries = async () => {
-    try {
-      const response = await fetch("http://localhost:5000/api/enquiries", {
-        credentials: "include",
-      });
-
-      if (!response.ok) {
-        throw new Error("Could not load enquiries.");
-      }
-
-      const data = await response.json();
-      setEnquiries(data);
-      setError("");
-    } catch (err) {
-      setError(err.message || "Could not load enquiries.");
-    }
-  };
-
   const handleLogout = async () => {
     try {
-      await fetch("http://localhost:5000/api/admin/logout", {
+      await fetch(`${API_URL}/api/admin/logout`, {
         method: "POST",
         credentials: "include",
       });
@@ -251,7 +252,6 @@ function Admin() {
                   <th>Amount</th>
                 </tr>
               </thead>
-
               <tbody>
                 <tr>
                   <td>{generatedInvoice.service}</td>
