@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 const session = require("express-session");
@@ -6,9 +7,22 @@ const db = require("./db");
 
 const app = express();
 
+app.set("trust proxy", 1);
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://quick-qut.vercel.app"
+];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
@@ -22,14 +36,21 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      sameSite: "lax",
-      secure: false, // Local development only
+      sameSite: "none",
+      secure: true,
+      maxAge: 24 * 60 * 60 * 1000,
     },
   })
 );
 
 const adminUsername = process.env.ADMIN_USERNAME;
-const adminPasswordHash = bcrypt.hashSync(process.env.ADMIN_PASSWORD, 10);
+const adminPassword = process.env.ADMIN_PASSWORD;
+
+if (!process.env.SESSION_SECRET || !adminUsername || !adminPassword) {
+  throw new Error("Missing required environment variables.");
+}
+
+const adminPasswordHash = bcrypt.hashSync(adminPassword, 10);
 
 app.get("/", (req, res) => {
   res.send("QuickQut backend is running!");
@@ -44,7 +65,9 @@ app.post("/api/admin/login", async (req, res) => {
     password && (await bcrypt.compare(password, adminPasswordHash));
 
   if (!validUsername || !validPassword) {
-    return res.status(401).json({ error: "Invalid username or password." });
+    return res.status(401).json({
+      error: "Invalid username or password.",
+    });
   }
 
   req.session.isAdmin = true;
@@ -54,7 +77,11 @@ app.post("/api/admin/login", async (req, res) => {
 // Admin logout
 app.post("/api/admin/logout", (req, res) => {
   req.session.destroy(() => {
-    res.clearCookie("connect.sid");
+    res.clearCookie("connect.sid", {
+      httpOnly: true,
+      sameSite: "none",
+      secure: true,
+    });
     res.json({ message: "Logged out." });
   });
 });
@@ -64,7 +91,7 @@ app.get("/api/admin/status", (req, res) => {
   res.json({ isAdmin: req.session.isAdmin === true });
 });
 
-// Enquiries: admin login required
+// Get enquiries - Admin only
 app.get("/api/enquiries", (req, res) => {
   if (req.session.isAdmin !== true) {
     return res.status(401).json({ error: "Admin login required." });
@@ -82,7 +109,7 @@ app.get("/api/enquiries", (req, res) => {
   });
 });
 
-// Public enquiry submission remains available
+// Public enquiry submission
 app.post("/api/enquiries", (req, res) => {
   const { name, phone, email, service, message } = req.body;
 
@@ -103,7 +130,9 @@ app.post("/api/enquiries", (req, res) => {
     (error, result) => {
       if (error) {
         console.error("Enquiry save failed:", error.message);
-        return res.status(500).json({ error: "Could not save enquiry." });
+        return res.status(500).json({
+          error: "Could not save enquiry.",
+        });
       }
 
       res.status(201).json({
@@ -114,8 +143,8 @@ app.post("/api/enquiries", (req, res) => {
   );
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`QuickQut backend running on port ${PORT}`);
 });
