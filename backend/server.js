@@ -120,8 +120,8 @@ app.post("/api/enquiries", (req, res) => {
   }
 
   const sql = `
-    INSERT INTO enquiries (name, phone, email, service, message)
-    VALUES (?, ?, ?, ?, ?)
+    INSERT INTO enquiries (id, name, phone, email, service, message)
+    VALUES (UUID(), ?, ?, ?, ?, ?)
   `;
 
   db.query(
@@ -137,7 +137,6 @@ app.post("/api/enquiries", (req, res) => {
 
       res.status(201).json({
         message: "Enquiry saved successfully!",
-        id: result.insertId,
       });
     }
   );
